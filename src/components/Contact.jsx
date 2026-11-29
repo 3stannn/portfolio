@@ -6,11 +6,11 @@ function Contact() {
         <div id="contact" className="mt-12 mb-12">
             <div className="max-w-2xl mx-auto px-8">
                 <span className="font-bold text-sm">Contact</span>
-                <div className="border-[#757576] px-2 py-2 mt-4">
+                <div className="px-2 py-2 mt-4">
                     <div className="flex flex-row py-2 justify-between items-center">
-                        <span className="text-xs font-bold text-(--muted)">Email</span>
+                        <span className="text-sm font-semibold text-(--muted)">Email</span>
                         <a
-                            className="no-underline text-sm font-semibold"
+                            className="no-underline text-sm font-bold"
                             href="mailto:thristandave12@gmail.com"
                             data-tooltip="Send an email"
                         >
@@ -18,9 +18,9 @@ function Contact() {
                         </a>
                     </div>
                     <div className="flex flex-row py-2 justify-between items-center">
-                        <span className="text-xs font-bold text-(--muted)">GitHub</span>
+                        <span className="text-sm font-semibold text-(--muted)">GitHub</span>
                         <a
-                            className="no-underline text-sm font-semibold"
+                            className="no-underline text-sm font-bold"
                             href="https://github.com/3stannn"
                             data-tooltip="Open GitHub profile"
                             target="_blank"
@@ -30,9 +30,9 @@ function Contact() {
                         </a>
                     </div>
                     <div className="flex flex-row py-2 justify-between items-center">
-                        <span className="text-xs font-bold text-(--muted)">X</span>
+                        <span className="text-sm font-semibold text-(--muted)">X</span>
                         <a
-                            className="no-underline text-sm font-semibold"
+                            className="no-underline text-sm font-bold"
                             href="https://x.com/kodekzz"
                             data-tooltip="Open X profile"
                             target="_blank"
@@ -42,9 +42,9 @@ function Contact() {
                         </a>
                     </div>
                     <div className="flex flex-row py-2 justify-between items-center">
-                        <span className="text-xs font-bold text-(--muted)">Linkedin</span>
+                        <span className="text-sm font-semibold text-(--muted)">Linkedin</span>
                         <a
-                            className="no-underline text-sm font-semibold"
+                            className="no-underline text-sm font-bold"
                             href="https://www.linkedin.com/in/thristandavebumagat/"
                             data-tooltip="Open LinkedIn profile"
                             target="_blank"
@@ -54,9 +54,9 @@ function Contact() {
                         </a>
                     </div>
                     <div className="flex flex-row py-2 justify-between items-center mt-4">
-                        <span className="text-xs font-bold text-(--muted)">Resume</span>
+                        <span className="text-sm font-semibold text-(--muted)">Resume</span>
                         <a
-                            className="text-sm font-semibold no-underline flex flex-row items-center gap-1"
+                            className="text-sm font-bold no-underline flex flex-row items-center gap-1"
                             href={resumeUrl}
                             data-tooltip="View resume (PDF)"
                             target="_blank"

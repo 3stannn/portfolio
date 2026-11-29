@@ -41,11 +41,11 @@ export default function ProjectPage({ project, nextProject }) {
                     <h1 className="text-3xl leading-tight font-bold tracking-tight max-sm:text-balance sm:text-5xl">
                         {project.title}
                     </h1>
-                    <p className="mt-2 text-xs font-semibold text-(--project-muted)">
+                    <p className="mt-2 text-sm font-semibold text-(--project-muted)">
                         {[project.role, project.period].filter(Boolean).join(" · ")}
                     </p>
                     <p className="mt-8 leading-relaxed text-sm">{project.summary}</p>
-                    <p className="mt-8 text-xs font-semibold text-(--project-muted)">{project.tags.join(" · ")}</p>
+                    <p className="mt-8 text-sm font-semibold text-(--project-muted)">{project.tags.join(" · ")}</p>
                 </header>
 
                 {images.length > 0 && (
@@ -78,7 +78,7 @@ export default function ProjectPage({ project, nextProject }) {
                             data-tooltip={`View ${nextProject.title}`}
                         >
                             <span className="flex flex-col gap-1">
-                                <span className="text-xs font-semibold text-(--project-muted)">Next project</span>
+                                <span className="text-sm font-semibold text-(--project-muted)">Next project</span>
                                 <span className="text-sm font-bold tracking-tight">{nextProject.title}</span>
                             </span>
                             <span className="project-nav shrink-0">

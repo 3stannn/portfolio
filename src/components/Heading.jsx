@@ -35,27 +35,28 @@ function Heading() {
                     <span className="font-bold text-2xl">Hello!</span>
                 </div>
                 <div className="mt-4 flex flex-col gap-4">
-                    <span className="font-semibold text-sm">
+                    <span className="font-semibold text-sm text-(--muted)">
                         I'm Thristan, a freelance developer and 3rd-year Computer Science
                         student working toward becoming a software engineer. I build clean
                         full-stack platforms, connect frontier AI models to agentic tooling,
                         and design normalized relational backends. <br />
                     </span>
-                    <span className="font-semibold text-sm">
+                    <span className="font-semibold text-sm text-(--muted)">
                         I built Dynamic Isle, a desktop island for Windows. It's a small
                         pill at the top of the screen that holds media controls, a per-app
                         sound mixer, clipboard history, timers, a CPU and memory monitor, AI
                         usage tracking, a teleprompter and live notification previews.{" "}
                         <a href="https://trydynamicisle.vercel.app/"
+                            target="_blank"
                             data-tooltip="Dynamic Isle"
-                            className="no-underline">
+                            className="text-(--fg)!">
                             Check it Out!</a>
                     </span>
                 </div>
                 <div className="mt-8">
-                    <div className="flex flex-row items-center justify-between">
+                    <div className="flex flex-row flex-wrap items-center justify-between gap-x-6 gap-y-4">
                         <a
-                            className="button text-sm inline-flex items-center gap-2 font-semibold"
+                            className="button text-sm inline-flex items-center gap-2 font-semibold whitespace-nowrap"
                             href="#contact"
                             data-tooltip="Get in touch"
                         >
@@ -77,9 +78,9 @@ function Heading() {
                                 <path d="m12 5 7 7-7 7" />
                             </svg>
                         </a>
-                        <div className="flex flex-row gap-8">
+                        <div className="flex flex-row gap-6 sm:gap-8">
                             <a
-                                className="text-xs font-semibold"
+                                className="text-sm font-semibold"
                                 href="https://github.com/3stannn"
                                 data-tooltip="Open GitHub profile"
                                 target="_blank"
@@ -88,7 +89,7 @@ function Heading() {
                                 github
                             </a>
                             <a
-                                className="text-xs font-semibold"
+                                className="text-sm font-semibold"
                                 href="https://x.com/kodekzz"
                                 data-tooltip="Open X profile"
                                 target="_blank"
@@ -97,7 +98,7 @@ function Heading() {
                                 x
                             </a>
                             <a
-                                className="text-xs font-semibold"
+                                className="text-sm font-semibold"
                                 href="https://www.linkedin.com/in/thristandavebumagat/"
                                 data-tooltip="Open LinkedIn profile"
                                 target="_blank"
