@@ -66,6 +66,16 @@ const projectPages = {
 
         this.emitFile({ type: 'asset', fileName: `${path.slice(1)}index.html`, source: html })
       }
+
+      // Playground gets its own entry file too, so /playground/ works on direct visits.
+      const playgroundTitle = `Playground | ${siteName}`
+      const playgroundUrl = `${SITE_URL}/playground/`
+      let playground = page.replace(/<title>[^<]*<\/title>/, `<title>${escapeAttr(playgroundTitle)}</title>`)
+      playground = setTag(playground, 'rel', 'canonical', playgroundUrl, 'href')
+      playground = setTag(playground, 'property', 'og:url', playgroundUrl)
+      playground = setTag(playground, 'property', 'og:title', playgroundTitle)
+      playground = setTag(playground, 'name', 'twitter:title', playgroundTitle)
+      this.emitFile({ type: 'asset', fileName: 'playground/index.html', source: playground })
     },
   },
 }

@@ -37,7 +37,7 @@ export default function ProjectPage({ project, nextProject }) {
             </nav>
 
             <main className="project-page">
-                <header className="mx-auto max-w-2xl px-4 pt-8 sm:px-8 sm:pt-12">
+                <header className="mx-auto max-w-2xl px-4 pt-8 sm:px-8 sm:pt-4">
                     <p className="mt-2 text-sm font-semibold text-(--project-subtle)">
                         {[project.role, project.period].filter(Boolean).join(" · ")}
                     </p>

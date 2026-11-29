@@ -17,7 +17,7 @@ function Heading() {
                         />
                         <div className="flex flex-col">
                             <div className="flex flex-row gap-1 items-center">
-                                <span className="font-bold text-sm leading-4">
+                                <span className="font-semibold text-medium leading-4">
                                     Thristan Dave Bumagat
                                 </span>
                                 <svg viewBox="0 0 24 24" width="14" height="14" fill="#3b82f6">
@@ -58,7 +58,7 @@ function Heading() {
                         <a
                             className="button text-sm inline-flex items-center gap-2 font-semibold whitespace-nowrap"
                             href="#contact"
-                            data-tooltip="Get in touch"
+                            data-tooltip="Open to Freelance Work and Internship"
                         >
                             Let's work together
                             <svg
@@ -108,19 +108,6 @@ function Heading() {
                             </a>
                         </div>
                     </div>
-                </div>
-                <div className="mt-2">
-                    <span className="text-xs font-semibold text-(--muted) flex flex-row items-center gap-2">
-                        <svg
-                            width={8}
-                            height={8}
-                            viewBox="0 0 24 24"
-                            aria-label="Available"
-                        >
-                            <circle cx="12" cy="12" r="10" fill="#22c55e" />
-                        </svg>
-                        Open to Freelance Work and Internship
-                    </span>
                 </div>
                 <InteractiveDesigns />
             </div>

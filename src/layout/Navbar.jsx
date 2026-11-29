@@ -4,10 +4,10 @@ import kodekzSigWhite from "../assets/kodekzsigwhite.svg";
 import NavbarBlur from "./NavbarBlur";
 
 const links = [
-    { label: "About", href: "#about", tooltip: "About" },
-    { label: "Projects", href: "#projects", tooltip: "Browse projects" },
-    { label: "Contact", href: "#contact", tooltip: "See contact details" },
-    { label: "Playground", href: "#", tooltip: "Playground" },
+    { label: "About", href: "/#about", tooltip: "About" },
+    { label: "Projects", href: "/#projects", tooltip: "Browse projects" },
+    { label: "Contact", href: "/#contact", tooltip: "See contact details" },
+    { label: "Playground", href: "/playground/", tooltip: "Playground" },
 ];
 
 function Navbar() {
@@ -52,7 +52,7 @@ function Navbar() {
             <div className="home-nav-backdrop" aria-hidden="true" onClick={dismissMenu} />
             <div className="home-nav-panel relative px-8 py-4 flex flex-row justify-between items-center">
                 <a
-                    href="#"
+                    href="/#"
                     className="brand nav-link"
                     aria-label="Kodekz"
                     data-tooltip="Back to top"
