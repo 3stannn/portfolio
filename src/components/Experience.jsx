@@ -32,7 +32,6 @@ function Experience() {
         <div className="mt-24">
             <div className="max-w-2xl mx-auto px-8">
                 <span className="font-bold text-sm">Experience</span>
-                {/* Mobile: org label above, role | date (top-aligned). sm+: org | role | date grid. */}
                 <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-6 px-2 sm:grid-cols-[1fr_2fr_auto] sm:gap-x-8 sm:gap-y-0">
                     {experiences.map((exp) => (
                         <div
@@ -48,7 +47,7 @@ function Experience() {
                                         </span>
                                         <div className="flex min-w-0 flex-col">
                                             {role.projects?.length > 0 && (
-                                                <span className={`text-sm font-bold ${isPast ? "opacity-40" : ""}`}>
+                                                <span className={`text-sm font-semibold ${isPast ? "opacity-40" : ""}`}>
                                                     {role.projects.join(", ")}
                                                 </span>
                                             )}
@@ -56,7 +55,7 @@ function Experience() {
                                                 {role.title}
                                             </span>
                                         </div>
-                                        <span className={`text-sm text-(--muted) text-right whitespace-nowrap ${isPast ? "font-medium opacity-60" : "font-bold"}`}>
+                                        <span className={`text-sm text-(--muted) text-right whitespace-nowrap ${isPast ? "font-medium opacity-60" : "font-semibold"}`}>
                                             {role.period}
                                         </span>
                                     </div>

@@ -38,14 +38,14 @@ export default function ProjectPage({ project, nextProject }) {
 
             <main className="project-page">
                 <header className="mx-auto max-w-2xl px-4 pt-8 sm:px-8 sm:pt-12">
-                    <p className="mt-2 text-sm font-semibold text-(--project-muted)">
+                    <p className="mt-2 text-sm font-medium text-(--project-muted)">
                         {[project.role, project.period].filter(Boolean).join(" · ")}
                     </p>
                     <p className="mt-2 text-sm leading-tight font-bold tracking-tight max-sm:text-balance sm:text-sm">
                         {project.title}
                     </p>
-                    <p className="mt-4 leading-relaxed font-semibold text-sm text-(--project-muted)">{project.summary}</p>
-                    <p className="mt-4 text-sm font-semibold text-(--project-muted)">{project.tags.join(" · ")}</p>
+                    <p className="mt-4 leading-relaxed font-medium text-sm text-(--project-muted)">{project.summary}</p>
+                    <p className="mt-4 text-sm font-medium text-(--project-muted)">{project.tags.join(" · ")}</p>
                 </header>
 
                 {images.length > 0 && (
@@ -65,7 +65,7 @@ export default function ProjectPage({ project, nextProject }) {
 
                 <section className="mx-auto mt-8 max-w-2xl px-4 sm:mt-12 sm:px-8" aria-labelledby="project-contributions">
                     <h2 id="project-contributions" className="text-sm font-bold tracking-tight">What I built</h2>
-                    <div className="mt-4 space-y-2 text-sm font-semibold text-(--project-muted) leading-relaxed">
+                    <div className="mt-4 space-y-2 text-sm font-medium text-(--project-muted) leading-relaxed">
                         {project.contributions.map((contribution) => <p key={contribution}>{contribution}</p>)}
                     </div>
                 </section>

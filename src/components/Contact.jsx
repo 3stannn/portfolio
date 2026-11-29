@@ -10,7 +10,7 @@ function Contact() {
                     <div className="flex flex-row py-2 justify-between items-center">
                         <span className="text-sm font-semibold text-(--muted)">Email</span>
                         <a
-                            className="no-underline text-sm font-bold"
+                            className="no-underline text-sm font-semibold"
                             href="mailto:thristandave12@gmail.com"
                             data-tooltip="Send an email"
                         >
@@ -20,7 +20,7 @@ function Contact() {
                     <div className="flex flex-row py-2 justify-between items-center">
                         <span className="text-sm font-semibold text-(--muted)">GitHub</span>
                         <a
-                            className="no-underline text-sm font-bold"
+                            className="no-underline text-sm font-semibold"
                             href="https://github.com/3stannn"
                             data-tooltip="Open GitHub profile"
                             target="_blank"
@@ -32,7 +32,7 @@ function Contact() {
                     <div className="flex flex-row py-2 justify-between items-center">
                         <span className="text-sm font-semibold text-(--muted)">X</span>
                         <a
-                            className="no-underline text-sm font-bold"
+                            className="no-underline text-sm font-semibold"
                             href="https://x.com/kodekzz"
                             data-tooltip="Open X profile"
                             target="_blank"
@@ -44,7 +44,7 @@ function Contact() {
                     <div className="flex flex-row py-2 justify-between items-center">
                         <span className="text-sm font-semibold text-(--muted)">Linkedin</span>
                         <a
-                            className="no-underline text-sm font-bold"
+                            className="no-underline text-sm font-semibold"
                             href="https://www.linkedin.com/in/thristandavebumagat/"
                             data-tooltip="Open LinkedIn profile"
                             target="_blank"
@@ -56,7 +56,7 @@ function Contact() {
                     <div className="flex flex-row py-2 justify-between items-center mt-4">
                         <span className="text-sm font-semibold text-(--muted)">Resume</span>
                         <a
-                            className="text-sm font-bold no-underline flex flex-row items-center gap-1"
+                            className="text-sm font-semibold no-underline flex flex-row items-center gap-1"
                             href={resumeUrl}
                             data-tooltip="View resume (PDF)"
                             target="_blank"
