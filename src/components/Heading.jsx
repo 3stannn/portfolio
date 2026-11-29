@@ -1,4 +1,4 @@
-import devPfp from "../assets/pfp.jpg";
+import devPfp from "../assets/pfp.webp";
 import ThemeToggle from "./ThemeToggle";
 import InteractiveDesigns from "./InteractiveDesigns";
 
@@ -12,7 +12,8 @@ function Heading() {
                             className="w-20 rounded-2xl"
                             src={devPfp}
                             alt="Developer Profile"
-                            srcset=""
+                            width={80}
+                            height={80}
                         />
                         <div className="flex flex-col">
                             <div className="flex flex-row gap-1 items-center">
@@ -35,15 +36,20 @@ function Heading() {
                 </div>
                 <div className="mt-4 flex flex-col gap-4">
                     <span className="font-semibold text-sm">
-                        I'm Thristan, a Freelance Developer. 3rd year Computer Science
-                        student, aspiring software engineer. Building clean full-stack
-                        platforms, bridging frontier AI models with agentic tooling, and
-                        architecting normalized relational backends. <br />
+                        I'm Thristan, a freelance developer and 3rd-year Computer Science
+                        student working toward becoming a software engineer. I build clean
+                        full-stack platforms, connect frontier AI models to agentic tooling,
+                        and design normalized relational backends. <br />
                     </span>
                     <span className="font-semibold text-sm">
-                        I built Tally, a local-only Windows CRM for solo devs. Track
-                        clients, projects, deadlines, and payments alongside GitHub
-                        monitoring in one app.
+                        I built Dynamic Isle, a desktop island for Windows. It's a small
+                        pill at the top of the screen that holds media controls, a per-app
+                        sound mixer, clipboard history, timers, a CPU and memory monitor, AI
+                        usage tracking, a teleprompter and live notification previews.{" "}
+                        <a href="https://trydynamicisle.vercel.app/"
+                            data-tooltip="Dynamic Isle"
+                            className="no-underline">
+                            Check it Out!</a>
                     </span>
                 </div>
                 <div className="mt-8">

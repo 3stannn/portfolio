@@ -41,7 +41,7 @@ const projectPages = {
         const path = projectPath(project.slug)
         const url = `${SITE_URL}${path}`
         const title = `${project.title} | ${siteName}`
-        const imageFile = findAssetFile(bundle, [project.image ?? []].flat()[0])
+        const imageFile = findAssetFile(bundle, project.shareImage ?? [project.image ?? []].flat()[0])
 
         let html = page.replace(/<title>[^<]*<\/title>/, `<title>${escapeAttr(title)}</title>`)
         html = setTag(html, 'name', 'description', project.summary)

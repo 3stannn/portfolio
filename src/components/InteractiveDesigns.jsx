@@ -1,13 +1,30 @@
 import { useEffect, useRef, useState } from "react";
 import tallyTicket from "../assets/projects/tally/tallysuggestion.mp4";
 import tallyLicense from "../assets/projects/tally/tally-license-ticket.mp4";
+import tallyTicketPoster from "../assets/projects/tally/tallysuggestion-poster.webp";
+import tallyLicensePoster from "../assets/projects/tally/tally-license-ticket-poster.webp";
 
-function DesignPreview({ title, src, aspect }) {
+function DesignPreview({ title, src, poster, aspect }) {
     const inlineVideoRef = useRef(null);
     const dialogRef = useRef(null);
     const dialogVideoRef = useRef(null);
     const [isHovered, setIsHovered] = useState(false);
     const [isMuted, setIsMuted] = useState(true);
+
+    // Only download and play the inline video while it's on (or near) the screen.
+    useEffect(() => {
+        const video = inlineVideoRef.current;
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (dialogRef.current?.open) return;
+                if (entry.isIntersecting) video.play().catch(() => {});
+                else video.pause();
+            },
+            { rootMargin: "200px 0px" },
+        );
+        observer.observe(video);
+        return () => observer.disconnect();
+    }, []);
 
     useEffect(() => {
         if (!isHovered) return;
@@ -66,7 +83,8 @@ function DesignPreview({ title, src, aspect }) {
                     ref={inlineVideoRef}
                     className="design-preview-inline size-full rounded-4xl"
                     src={src}
-                    autoPlay
+                    poster={poster}
+                    preload="none"
                     loop
                     muted={isMuted}
                     playsInline
@@ -116,6 +134,7 @@ function DesignPreview({ title, src, aspect }) {
                     ref={dialogVideoRef}
                     className="design-preview-expanded block rounded-4xl"
                     src={src}
+                    poster={poster}
                     preload="none"
                     loop
                     muted={isMuted}
@@ -141,8 +160,8 @@ export default function InteractiveDesigns() {
         <section aria-labelledby="interactive-designs-title" className="mt-24 flex flex-col items-center">
             <h2 id="interactive-designs-title" className="text-sm font-bold">Interactive Designs</h2>
             <div className="flex w-full flex-col items-center gap-4 sm:w-auto sm:flex-row">
-                <DesignPreview title="Suggestion Ticket from Tally" src={tallyTicket} aspect={1} />
-                <DesignPreview title="License Ticket from Tally" src={tallyLicense} aspect={16 / 9} />
+                <DesignPreview title="Suggestion Ticket from Tally" src={tallyTicket} poster={tallyTicketPoster} aspect={1} />
+                <DesignPreview title="License Ticket from Tally" src={tallyLicense} poster={tallyLicensePoster} aspect={16 / 9} />
             </div>
         </section>
     );

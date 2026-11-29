@@ -1,12 +1,16 @@
-const dynamicIsleWeb = new URL("../../assets/projects/dynamic-isle/dynamic-isle-web.png", import.meta.url,).href;
-const dynamicIsle2 = new URL("../../assets/projects/dynamic-isle/dynamic-isle2.png", import.meta.url,).href;
-const tallyWeb = new URL("../../assets/projects/tally/tally-web.png", import.meta.url,).href;
-const tallyWeb2 = new URL("../../assets/projects/tally/tally2.png", import.meta.url,).href;
-const tallyWeb3 = new URL("../../assets/projects/tally/tally3.png", import.meta.url,).href;
-const kipWeb = new URL("../../assets/projects/kip/kip-web.png", import.meta.url).href;
+const dynamicIsleWeb = new URL("../../assets/projects/dynamic-isle/dynamic-isle-web.webp", import.meta.url).href;
+const dynamicIsle2 = new URL("../../assets/projects/dynamic-isle/dynamic-isle2.webp", import.meta.url).href;
+const tallyWeb = new URL("../../assets/projects/tally/tally-web.webp", import.meta.url).href;
+const tallyWeb2 = new URL("../../assets/projects/tally/tally2.webp", import.meta.url).href;
+const tallyWeb3 = new URL("../../assets/projects/tally/tally3.webp", import.meta.url).href;
+// PNG covers are only used as link-preview images (some unfurlers don't accept WebP); the page never loads them.
+const dynamicIsleShare = new URL("../../assets/projects/dynamic-isle/dynamic-isle-web.png", import.meta.url).href;
+const tallyShare = new URL("../../assets/projects/tally/tally-web.png", import.meta.url).href;
+// const kipWeb = new URL("../../assets/projects/kip/kip-web.png", import.meta.url).href;
 
 // `image`: import a screenshot from src/assets (default import, no braces) or use a URL.
 //   The cover keeps its aspect ratio within the available card width and height.
+// `shareImage`: optional link-preview image; defaults to the cover.
 // `background`: a CSS color/gradient, used as the card when there's no image.
 
 const projects = [
@@ -25,6 +29,7 @@ const projects = [
             "Shipped it to the Microsoft Store as an x64/Arm64 package, with license activation through Polar and a marketing site on Vercel.",
         ],
         image: [dynamicIsleWeb, dynamicIsle2],
+        shareImage: dynamicIsleShare,
         coverSize: { width: 1920, height: 1080 },
         background: "#F6F6F6",
     },
@@ -44,6 +49,7 @@ const projects = [
             "Tally is a desktop CRM for freelance developers. It keeps leads, clients, projects, payments and deadlines in one place, alongside your GitHub repositories, commits and pull requests. All data is stored on your own machine in SQLite, so it works offline and needs no account. I designed and built the whole app myself with Electron, React and TypeScript. That includes the kanban board, the lead pipeline, reminders, licensing, auto-updates and the Windows installer.",
         ],
         image: [tallyWeb, tallyWeb2, tallyWeb3],
+        shareImage: tallyShare,
         coverSize: { width: 1920, height: 1080 },
         background: "#F6F6F6",
     },

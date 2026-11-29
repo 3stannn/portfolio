@@ -44,6 +44,8 @@ function ProjectCard({ project, playing, active }) {
                             src={src}
                             alt=""
                             draggable="false"
+                            decoding="async"
+                            loading={i === 0 ? undefined : "lazy"}
                             {...(i === 0 ? project.coverSize : undefined)}
                             className={`project-slide ${i === 0 ? "block" : "absolute inset-0 h-full w-full object-contain"} ${i === current ? "is-shown" : ""}`}
                         />
@@ -107,11 +109,12 @@ function Projects() {
         const cards = rail.querySelectorAll(".project-card");
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         // How quickly the cards catch up with the page scroll each frame (lower = softer, more glide).
-        const ease = reduceMotion ? 1 : 0.09;
+        const ease = reduceMotion ? 1 : 0.2;
         let startOffset = 0;
         let target = 0;
         let current = 0;
         let frame = null;
+        let shownIndex = -1;
         let mounted = true;
 
         const measure = () => {
@@ -145,7 +148,9 @@ function Projects() {
             if (Math.abs(target - current) < 0.1) current = target;
             // Whole pixels keep screenshot edges crisp (no blurry half-pixel seams).
             rail.style.transform = `translate3d(${-Math.round(startOffset + current)}px, 0, 0)`;
-            setActive(nearestIndex(current, cardStops.current));
+            // Only touch React state when the nearest card actually changes, not every frame.
+            const index = nearestIndex(current, cardStops.current);
+            if (index !== shownIndex) setActive((shownIndex = index));
             frame = current === target ? null : requestAnimationFrame(render);
         };
 
