@@ -38,14 +38,14 @@ export default function ProjectPage({ project, nextProject }) {
 
             <main className="project-page">
                 <header className="mx-auto max-w-2xl px-4 pt-8 sm:px-8 sm:pt-12">
-                    <p className="mt-2 text-sm font-medium text-(--project-muted)">
+                    <p className="mt-2 text-sm font-semibold text-(--project-subtle)">
                         {[project.role, project.period].filter(Boolean).join(" · ")}
                     </p>
                     <p className="mt-2 text-sm leading-tight font-bold tracking-tight max-sm:text-balance sm:text-sm">
                         {project.title}
                     </p>
                     <p className="mt-4 leading-relaxed font-medium text-sm text-(--project-muted)">{project.summary}</p>
-                    <p className="mt-4 text-sm font-medium text-(--project-muted)">{project.tags.join(" · ")}</p>
+                    <p className="mt-4 text-sm font-semibold text-(--project-subtle)">{project.tags.join(" · ")}</p>
                 </header>
 
                 {images.length > 0 && (

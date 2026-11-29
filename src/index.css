@@ -551,6 +551,8 @@ a:not(.button, .brand, .no-underline):focus-visible {
 
 .project-page {
   --project-muted: color-mix(in srgb, var(--muted) 90%, var(--fg));
+  /* faint meta text: #17171760 in light, a subtle white in dark */
+  --project-subtle: color-mix(in srgb, var(--fg) 20%, transparent);
 }
 
 .project-next {
