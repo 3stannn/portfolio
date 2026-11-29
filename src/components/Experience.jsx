@@ -48,11 +48,11 @@ function Experience() {
                                         </span>
                                         <div className="flex min-w-0 flex-col">
                                             {role.projects?.length > 0 && (
-                                                <span className={`text-sm font-bold ${isPast ? "opacity-80" : ""}`}>
+                                                <span className={`text-sm font-bold ${isPast ? "opacity-40" : ""}`}>
                                                     {role.projects.join(", ")}
                                                 </span>
                                             )}
-                                            <span className={`text-sm font-semibold text-(--muted) ${isPast ? "opacity-60" : ""}`}>
+                                            <span className={`text-sm font-semibold text-(--muted) ${isPast ? "opacity-40" : ""}`}>
                                                 {role.title}
                                             </span>
                                         </div>
