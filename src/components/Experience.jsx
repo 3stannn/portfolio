@@ -18,10 +18,6 @@ const experiences = [
         roles: [{ title: "Web Developer", period: "2025 - now" }],
     },
     {
-        org: "Student Organizations",
-        roles: [{ title: "Tarlac State University - College of Computer Studies", period: "" }, { title: "Programmers' Den", period: "2025", projects: ["Graphic Designer, Finance Officer"] }, { title: "Junior Philippine Computer Society", period: "2024", projects: ["Graphic Designer"] }],
-    },
-    {
         org: "Senior High-School",
         roles: [{ title: 'Wrote my first "Hello, World!"', period: "2022" }],
     },
