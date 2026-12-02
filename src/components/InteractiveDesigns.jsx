@@ -69,7 +69,7 @@ function DesignPreview({ title, src, poster, aspect }) {
         <div className="w-80 min-w-0 max-w-full" style={{ "--preview-ratio": aspect }}>
             <button
                 type="button"
-                className="design-preview-trigger my-4 block w-full cursor-zoom-in rounded-4xl focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="design-preview-trigger my-4 block w-full cursor-zoom-in rounded-4xl"
                 aria-label={`Enlarge ${title}`}
                 aria-haspopup="dialog"
                 data-hovered={isHovered}
@@ -95,7 +95,7 @@ function DesignPreview({ title, src, poster, aspect }) {
                 <span className="text-sm text-(--muted) font-semibold">{title}</span>
                 <button
                     type="button"
-                    className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-(--line) focus-visible:outline-2 focus-visible:outline-offset-2"
+                    className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-(--line)"
                     onClick={toggleSound}
                     aria-label={isMuted ? `Unmute ${title}` : `Mute ${title}`}
                     data-tooltip=""
@@ -142,7 +142,7 @@ function DesignPreview({ title, src, poster, aspect }) {
                 />
                 <button
                     type="button"
-                    className="absolute top-3 right-3 grid size-9 cursor-pointer place-items-center rounded-full bg-(--bg) text-(--fg) outline-offset-2 focus-visible:outline-2"
+                    className="absolute top-3 right-3 grid size-9 cursor-pointer place-items-center rounded-full bg-(--bg) text-(--fg)"
                     aria-label="Close preview"
                     onClick={() => dialogRef.current.close()}
                 >
