@@ -56,7 +56,7 @@ function Heading() {
                 <div className="mt-8">
                     <div className="flex flex-row flex-wrap items-center justify-between gap-x-6 gap-y-4">
                         <a
-                            className="button text-sm inline-flex items-center gap-2 font-semibold whitespace-nowrap"
+                            className="button text-xs inline-flex items-center gap-2 font-semibold whitespace-nowrap"
                             href="#contact"
                             data-tooltip="Open to Freelance Work and Internship"
                         >
@@ -80,7 +80,7 @@ function Heading() {
                         </a>
                         <div className="flex flex-row gap-6 sm:gap-8">
                             <a
-                                className="text-sm font-semibold"
+                                className="text-xs font-semibold"
                                 href="https://github.com/3stannn"
                                 data-tooltip="Open GitHub profile"
                                 target="_blank"
@@ -89,7 +89,7 @@ function Heading() {
                                 github
                             </a>
                             <a
-                                className="text-sm font-semibold"
+                                className="text-xs font-semibold"
                                 href="https://x.com/kodekzz"
                                 data-tooltip="Open X profile"
                                 target="_blank"
@@ -98,7 +98,7 @@ function Heading() {
                                 x
                             </a>
                             <a
-                                className="text-sm font-semibold"
+                                className="text-xs font-semibold"
                                 href="https://www.linkedin.com/in/thristandavebumagat/"
                                 data-tooltip="Open LinkedIn profile"
                                 target="_blank"
