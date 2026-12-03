@@ -63,11 +63,11 @@ function ProjectCard({ project, playing, active }) {
                     <span id={`project-title-${project.slug}`} className="text-sm font-bold">
                         {project.title}
                     </span>
-                    <span className="text-sm font-semibold text-(--muted)">
+                    <span className="text-xs font-semibold text-(--muted)">
                         {project.tags.join(" · ")}
                     </span>
                 </div>
-                <span className="project-card-action inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-(--muted)">
+                <span className="project-card-action inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-(--muted)">
                     View project <ProjectArrow />
                 </span>
             </div>

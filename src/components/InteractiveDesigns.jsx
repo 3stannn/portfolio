@@ -92,7 +92,7 @@ function DesignPreview({ title, src, poster, aspect }) {
                 />
             </button>
             <div className="flex items-center justify-between gap-2 px-2">
-                <span className="text-sm text-(--muted) font-semibold">{title}</span>
+                <span className="text-xs text-(--muted) font-semibold">{title}</span>
                 <button
                     type="button"
                     className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-(--line)"
