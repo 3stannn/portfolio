@@ -225,11 +225,8 @@ nav a.nav-link {
     grid-template-columns: 1fr auto;
   }
 
-  .home-nav-panel .brand {
-    justify-self: start;
-  }
-
   .home-nav-toggle {
+    grid-column: 2;
     display: grid;
     place-items: center;
     min-width: 44px;

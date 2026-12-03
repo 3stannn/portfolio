@@ -1,6 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import kodekzSig from "../assets/kodekzsig.svg";
-import kodekzSigWhite from "../assets/kodekzsigwhite.svg";
 import NavbarBlur from "./NavbarBlur";
 
 const links = [
@@ -50,20 +48,7 @@ function Navbar() {
         >
             <NavbarBlur />
             <div className="home-nav-backdrop" aria-hidden="true" onClick={dismissMenu} />
-            <div className="home-nav-panel relative px-8 py-4 flex flex-row justify-between items-center">
-                <a
-                    href="/#"
-                    className="brand nav-link"
-                    aria-label="Kodekz"
-                    data-tooltip="Back to top"
-                    onClick={closeMenu}
-                >
-                    {/* dark signature in light mode, white signature in dark mode */}
-                    <span className="sig">
-                        <img src={kodekzSig} alt="" aria-hidden="true" className="sig-light block h-10 aspect-896/512" />
-                        <img src={kodekzSigWhite} alt="" aria-hidden="true" className="sig-dark block h-10 aspect-896/512" />
-                    </span>
-                </a>
+            <div className="home-nav-panel relative px-8 py-4 flex flex-row justify-end items-center">
                 <button
                     ref={menuButton}
                     type="button"
