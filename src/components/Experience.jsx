@@ -3,13 +3,13 @@ const experiences = [
     {
         org: "Independent",
         roles: [
-            { title: "Full-stack Developer", period: "2026 - now", projects: ["Tally", "Dynamic Isle"] },
+            { title: "Full-stack Developer", period: "2026 - now", projects: [] },
         ],
     },
     {
         org: "AWSLC - Genesis",
         roles: [
-            { title: "Associate - CTO", period: "Dec 2026 - now", projects: ["Organization Website"] },
+            { title: "Associate - CTO", period: "Dec 2026 - now", projects: [] },
             { title: "Tech Officer", period: "Nov 2026", projects: ["Co-Founded Genesis"] },
         ],
     },
