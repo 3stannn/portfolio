@@ -2,6 +2,7 @@ import NavbarBlur from "../../layout/NavbarBlur";
 import ThemeToggle from "../ThemeToggle";
 import ProjectArrow from "./ProjectArrow";
 import { projectPath } from "./projectsData";
+import { Separator, Tooltip } from "cloudui-react";
 
 export default function ProjectPage({ project, nextProject }) {
     const images = [project.image ?? []].flat();
@@ -11,25 +12,27 @@ export default function ProjectPage({ project, nextProject }) {
             <nav aria-label="Project navigation" className="project-navbar sticky top-0">
                 <NavbarBlur />
                 <div className="relative flex min-h-18 items-center justify-between gap-4 px-6 py-3 sm:px-8">
-                    <a
-                        className="no-underline nav-link inline-flex items-center gap-2 text-sm font-bold"
-                        href="/#projects"
-                        data-tooltip="Back to all projects"
-                    >
-                        <ProjectArrow direction="left" />
-                        All projects
-                    </a>
+                    <Tooltip content="Back to all projects" placement="bottom">
+                        <a
+                            className="no-underline nav-link inline-flex items-center gap-2 text-sm font-bold"
+                            href="/#projects"
+                        >
+                            <ProjectArrow direction="left" />
+                            All projects
+                        </a>
+                    </Tooltip>
                     <div className="flex items-center gap-3 sm:gap-5">
                         {project.site && (
-                            <a
-                                className="no-underline nav-link inline-flex items-center gap-1.5 text-sm font-bold"
-                                href={project.site}
-                                data-tooltip="Open project website"
-                                target="_blank"
-                                rel="noreferrer"
-                            >
-                                Visit site <ProjectArrow direction="external" />
-                            </a>
+                            <Tooltip content="Open project website" placement="bottom">
+                                <a
+                                    className="no-underline nav-link inline-flex items-center gap-1.5 text-sm font-bold"
+                                    href={project.site}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                >
+                                    Visit site <ProjectArrow direction="external" />
+                                </a>
+                            </Tooltip>
                         )}
                         <ThemeToggle />
                     </div>
@@ -71,20 +74,22 @@ export default function ProjectPage({ project, nextProject }) {
                 </section>
 
                 {nextProject && (
-                    <div className="mx-auto mt-12 max-w-2xl px-4 sm:mt-12 sm:px-8">
-                        <a
-                            className="project-next no-underline flex items-center justify-between gap-4 border-t border-(--line) py-6"
-                            href={projectPath(nextProject.slug)}
-                            data-tooltip={`View ${nextProject.title}`}
-                        >
-                            <span className="flex flex-col gap-1">
-                                <span className="text-sm font-semibold text-(--project-muted)">Next project</span>
-                                <span className="text-sm font-bold tracking-tight">{nextProject.title}</span>
-                            </span>
-                            <span className="project-nav shrink-0">
-                                <ProjectArrow />
-                            </span>
-                        </a>
+                    <div className="mx-auto mt-12 max-w-2xl px-4 sm:mt-12 sm:px-8 [&>span]:flex">
+                        <Separator decorative />
+                        <Tooltip content={`View ${nextProject.title}`}>
+                            <a
+                                className="project-next no-underline flex w-full items-center justify-between gap-4 py-6"
+                                href={projectPath(nextProject.slug)}
+                            >
+                                <span className="flex flex-col gap-1">
+                                    <span className="text-sm font-semibold text-(--project-muted)">Next project</span>
+                                    <span className="text-sm font-bold tracking-tight">{nextProject.title}</span>
+                                </span>
+                                <span className="project-nav shrink-0">
+                                    <ProjectArrow />
+                                </span>
+                            </a>
+                        </Tooltip>
                     </div>
                 )}
             </main>

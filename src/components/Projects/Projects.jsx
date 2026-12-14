@@ -1,9 +1,19 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import ProjectArrow from "./ProjectArrow";
 import projects, { projectPath } from "./projectsData";
+import { Tooltip } from "cloudui-react";
 
 // How long each screenshot stays up when a project has several.
 const SLIDE_INTERVAL_MS = 2000;
+
+// Moves the card's tooltip to the pointer (positioned by the --tip-x/--tip-y rule in index.css).
+// The Tooltip's wrapper span is the card's parent, so the offsets are relative to it.
+function followCursor(e) {
+    const wrapper = e.currentTarget.parentElement;
+    const { left, top } = wrapper.getBoundingClientRect();
+    wrapper.style.setProperty("--tip-x", `${e.clientX - left}px`);
+    wrapper.style.setProperty("--tip-y", `${e.clientY - top}px`);
+}
 
 function ProjectCard({ project, playing, active }) {
     // `image` can be one screenshot or an array of them.
@@ -23,52 +33,54 @@ function ProjectCard({ project, playing, active }) {
     const current = playing ? shown : 0;
 
     return (
-        <a
-            className="project-card no-underline block shrink-0"
-            href={projectPath(project.slug)}
-            data-tooltip={`View ${project.title}`}
-            aria-labelledby={`project-title-${project.slug}`}
-            tabIndex={active ? 0 : -1}
-            draggable={false}
-        >
-            <div
-                className={`project-media relative overflow-hidden rounded-2xl ${images.length ? "" : "is-placeholder"}`}
-                // Real screenshots get no background, so no color can show around their rounded edges.
-                style={{ background: images.length ? undefined : project.background }}
+        <Tooltip content={`View ${project.title}`}>
+            <a
+                className="project-card no-underline block shrink-0"
+                href={projectPath(project.slug)}
+                aria-labelledby={`project-title-${project.slug}`}
+                tabIndex={active ? 0 : -1}
+                draggable={false}
+                onPointerMove={followCursor}
             >
-                {images.length ? (
-                    // The cover sets the card's size; later screenshots fit within it.
-                    images.map((src, i) => (
-                        <img
-                            key={src}
-                            src={src}
-                            alt=""
-                            draggable="false"
-                            decoding="async"
-                            loading={i === 0 ? undefined : "lazy"}
-                            {...(i === 0 ? project.coverSize : undefined)}
-                            className={`project-slide ${i === 0 ? "block" : "absolute inset-0 h-full w-full object-contain"} ${i === current ? "is-shown" : ""}`}
-                        />
-                    ))
-                ) : (
-                    <div className="flex h-full w-full items-center justify-center">
-                        <span className="text-4xl font-bold tracking-tight text-[#F6F6F6]">
+                <div
+                    className={`project-media relative overflow-hidden rounded-2xl ${images.length ? "" : "is-placeholder"}`}
+                    // Real screenshots get no background, so no color can show around their rounded edges.
+                    style={{ background: images.length ? undefined : project.background }}
+                >
+                    {images.length ? (
+                        // The cover sets the card's size; later screenshots fit within it.
+                        images.map((src, i) => (
+                            <img
+                                key={src}
+                                src={src}
+                                alt=""
+                                draggable="false"
+                                decoding="async"
+                                loading={i === 0 ? undefined : "lazy"}
+                                {...(i === 0 ? project.coverSize : undefined)}
+                                className={`project-slide ${i === 0 ? "block" : "absolute inset-0 h-full w-full object-contain"} ${i === current ? "is-shown" : ""}`}
+                            />
+                        ))
+                    ) : (
+                        <div className="flex h-full w-full items-center justify-center">
+                            <span className="text-4xl font-bold tracking-tight text-[#F6F6F6]">
+                                {project.title}
+                            </span>
+                        </div>
+                    )}
+                </div>
+                <div className="project-meta mt-4 flex flex-row items-start justify-between gap-4">
+                    <div className="flex flex-col">
+                        <span id={`project-title-${project.slug}`} className="text-sm font-bold">
                             {project.title}
                         </span>
                     </div>
-                )}
-            </div>
-            <div className="project-meta mt-4 flex flex-row items-start justify-between gap-4">
-                <div className="flex flex-col">
-                    <span id={`project-title-${project.slug}`} className="text-sm font-bold">
-                        {project.title}
+                    <span className="project-card-action inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-(--muted)">
+                        View project <ProjectArrow />
                     </span>
                 </div>
-                <span className="project-card-action inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-(--muted)">
-                    View project <ProjectArrow />
-                </span>
-            </div>
-        </a>
+            </a>
+        </Tooltip>
     );
 }
 

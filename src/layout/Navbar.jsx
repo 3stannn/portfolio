@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import NavbarBlur from "./NavbarBlur";
+import { CloudGlyph, cloudIcons, playSquish, Tooltip } from "cloudui-react";
 
 const links = [
-    { label: "About", href: "/#about", tooltip: "About" },
-    { label: "Projects", href: "/#projects", tooltip: "Browse projects" },
+    { label: "About", href: "/#about", tooltip: "About me", placement: "left" },
+    { label: "Projects", href: "/#projects", tooltip: "Recent works" },
     { label: "Contact", href: "/#contact", tooltip: "See contact details" },
-    { label: "Playground", href: "/playground/", tooltip: "Playground" },
+    { label: "Playground", href: "https://cloudui-ten.vercel.app/", tooltip: "CloudUI", external: true },
 ];
 
 function Navbar() {
@@ -56,38 +57,27 @@ function Navbar() {
                     aria-label={isMenuOpen ? "Close menu" : "Open menu"}
                     aria-expanded={isMenuOpen}
                     aria-controls="home-nav-links"
-                    onClick={() => setIsMenuOpen((open) => !open)}
+                    onClick={(event) => {
+                        playSquish(isMenuOpen ? { bend: -3, pitch: -2 } : undefined, event.currentTarget);
+                        setIsMenuOpen((open) => !open);
+                    }}
                 >
                     {isMenuOpen ? "Close" : (
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            aria-hidden="true"
-                        >
-                            <path d="M4 5h16" />
-                            <path d="M4 12h16" />
-                            <path d="M4 19h16" />
-                        </svg>
+                        <CloudGlyph icon={cloudIcons.menu} size={16} />
                     )}
                 </button>
                 <div id="home-nav-links" className="home-nav-links flex flex-row gap-8">
                     {links.map((link) => (
-                        <a
-                            key={link.href}
-                            href={link.href}
-                            className="nav-link font-bold text-xs"
-                            data-tooltip={link.tooltip}
-                            onClick={closeMenu}
-                        >
-                            {link.label}
-                        </a>
+                        <Tooltip key={link.href} content={link.tooltip} placement={link.placement ?? "bottom"}>
+                            <a
+                                href={link.href}
+                                className="nav-link font-bold text-xs"
+                                {...(link.external && { target: "_blank", rel: "noopener noreferrer" })}
+                                onClick={closeMenu}
+                            >
+                                {link.label}
+                            </a>
+                        </Tooltip>
                     ))}
                 </div>
             </div>

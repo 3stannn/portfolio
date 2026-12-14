@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "cloudui-react/styles";
 
 /* theme tokens: light by default, swapped by the .dark class on <html> */
 :root {
@@ -374,83 +375,6 @@ a:not(.button, .brand, .no-underline):focus-visible {
   }
 }
 
-.site-tooltip {
-  --tooltip-slide: 4px;
-  --tooltip-origin-y: 100%;
-  position: fixed;
-  z-index: 60;
-  top: 0;
-  left: 0;
-  width: max-content;
-  padding-block: 6px;
-  visibility: hidden;
-  pointer-events: none;
-  /* Positioned with transform only, so moving it never triggers layout. */
-  will-change: transform;
-  contain: layout style;
-  transition: visibility 0s linear 160ms;
-}
-
-.site-tooltip[data-visible="true"] {
-  visibility: visible;
-  pointer-events: auto;
-  transition-delay: 0s;
-}
-
-/* A moving tooltip should leave the hovered link available for clicks. */
-.site-tooltip[data-tracking="true"] {
-  pointer-events: none;
-}
-
-.site-tooltip[data-placement="below"] {
-  --tooltip-slide: -4px;
-  --tooltip-origin-y: 0%;
-}
-
-.site-tooltip-bubble {
-  display: block;
-  box-sizing: border-box;
-  overflow: hidden;
-  padding: 7px 11px;
-  border-radius: 12px;
-  background-color: var(--fg);
-  color: var(--bg);
-  box-shadow: 0 5px 16px rgb(0 0 0 / 18%);
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1.25;
-  text-align: start;
-  overflow-wrap: anywhere;
-  opacity: 0;
-  transform: translateY(var(--tooltip-slide)) scale(0.94);
-  transform-origin: var(--tooltip-origin-x, 50%) var(--tooltip-origin-y);
-  transition: opacity 120ms ease-in, transform 140ms ease-in;
-}
-
-.site-tooltip[data-visible="true"] .site-tooltip-bubble {
-  opacity: 1;
-  transform: none;
-  /* Slight overshoot so it settles in like a spring. */
-  transition: opacity 160ms ease-out, transform 320ms cubic-bezier(0.34, 1.4, 0.64, 1);
-}
-
-.site-tooltip-text {
-  display: block;
-  width: max-content;
-  max-width: calc(min(15rem, 100vw - 16px) - 22px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .site-tooltip,
-  .site-tooltip-bubble {
-    transition: none;
-  }
-
-  .site-tooltip-bubble {
-    transform: none;
-  }
-}
-
 /* Projects horizontal scroller */
 .project-track {
   /* Text column width (max-w-2xl px-8). The rail is centered on each card by the scroll handler. */
@@ -463,6 +387,21 @@ a:not(.button, .brand, .no-underline):focus-visible {
 
 .project-rail {
   will-change: transform;
+}
+
+/* CloudUI Tooltip wraps each card in a span: keep it from shrinking in the rail */
+span:has(> .project-card) {
+  flex-shrink: 0;
+}
+
+/* The card's tooltip follows the pointer: Projects.jsx sets --tip-x/--tip-y on move.
+   Keyboard focus (no pointer yet) falls back to the top center of the card. */
+span:has(> .project-card) > span:last-child {
+  inset: auto;
+  left: var(--tip-x, 50%);
+  top: var(--tip-y, 0px);
+  margin: 0;
+  transform: translate(-50%, calc(-100% - 10px));
 }
 
 .project-card {

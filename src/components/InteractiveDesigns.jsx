@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { CloudGlyph, cloudIcons, playSquish, Tooltip } from "cloudui-react";
 import tallyTicket from "../assets/projects/tally/tallysuggestion.mp4";
 import tallyLicense from "../assets/projects/tally/tally-license-ticket.mp4";
 import tallyTicketPoster from "../assets/projects/tally/tallysuggestion-poster.webp";
@@ -39,10 +40,11 @@ function DesignPreview({ title, src, poster, aspect }) {
         return () => window.removeEventListener("keydown", dismissOnEscape);
     }, [isHovered]);
 
-    function toggleSound() {
+    function toggleSound(event) {
         const video = inlineVideoRef.current;
         video.muted = !video.muted;
         setIsMuted(video.muted);
+        playSquish(video.muted ? undefined : { bend: -3, pitch: -2 }, event.currentTarget);
 
         if (!video.muted && video.paused) video.play().catch(() => {});
     }
@@ -95,33 +97,16 @@ function DesignPreview({ title, src, poster, aspect }) {
             </button>
             <div className="flex items-center justify-between gap-2 px-2">
                 <span className="text-xs text-(--muted) font-semibold">{title}</span>
-                <button
-                    type="button"
-                    className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-(--line)"
-                    onClick={toggleSound}
-                    aria-label={isMuted ? `Unmute ${title}` : `Mute ${title}`}
-                    data-tooltip=""
-                >
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
+                <Tooltip content={isMuted ? `Unmute ${title}` : `Mute ${title}`} placement="bottom">
+                    <button
+                        type="button"
+                        className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-(--line)"
+                        onClick={toggleSound}
+                        aria-label={isMuted ? `Unmute ${title}` : `Mute ${title}`}
                     >
-                        <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
-                        {isMuted ? (
-                            <path d="m16.5 14.5 5-5m-5 0 5 5" />
-                        ) : (
-                            <path d="M16 9a5 5 0 0 1 0 6M19.364 18.364a9 9 0 0 0 0-12.728" />
-                        )}
-                    </svg>
-                </button>
+                        <CloudGlyph icon={cloudIcons.volume} on={isMuted} size={16} />
+                    </button>
+                </Tooltip>
             </div>
             <dialog
                 ref={dialogRef}
@@ -146,11 +131,12 @@ function DesignPreview({ title, src, poster, aspect }) {
                     type="button"
                     className="absolute top-3 right-3 grid size-9 cursor-pointer place-items-center rounded-full bg-(--bg) text-(--fg)"
                     aria-label="Close preview"
-                    onClick={() => dialogRef.current.close()}
+                    onClick={(event) => {
+                        playSquish({ bend: -3, pitch: -2 }, event.currentTarget);
+                        dialogRef.current.close();
+                    }}
                 >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                        <path d="m6 6 12 12M18 6 6 18" />
-                    </svg>
+                    <CloudGlyph icon={cloudIcons.menu} on size={16} />
                 </button>
             </dialog>
         </div>

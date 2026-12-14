@@ -1,6 +1,7 @@
 import devPfp from "../assets/pfp.webp";
 import ThemeToggle from "./ThemeToggle";
 import InteractiveDesigns from "./InteractiveDesigns";
+import { Tooltip } from "cloudui-react";
 
 function Heading() {
     return (
@@ -19,11 +20,17 @@ function Heading() {
                     <ThemeToggle />
                 </div>
                 <div className="mt-4 flex flex-row gap-2 items-center">
-                    <a className="font-medium text-xs text-(--muted)" href="https://github.com/3stannn" data-tooltip="GitHub">3stannn</a>
+                    <Tooltip content="GitHub" placement="left">
+                        <a className="font-medium text-xs text-(--muted)" href="https://github.com/3stannn">3stannn</a>
+                    </Tooltip>
                     <span className="font-medium text-xs text-(--muted)">/</span>
-                    <a className="font-medium text-xs text-(--muted)" href="https://x.com/kodekzz" data-tooltip="X">kodekzz</a>
+                    <Tooltip content="X">
+                        <a className="font-medium text-xs text-(--muted)" href="https://x.com/kodekzz">kodekzz</a>
+                    </Tooltip>
                     <span className="font-medium text-xs text-(--muted)">/</span>
-                    <a className="font-medium text-xs text-(--muted)" href="https://www.linkedin.com/in/thristandavebumagat/" data-tooltip="Linkdin">in/thristandavebumagat</a>
+                    <Tooltip content="LinkedIn">
+                        <a className="font-medium text-xs text-(--muted)" href="https://www.linkedin.com/in/thristandavebumagat/">in/thristandavebumagat</a>
+                    </Tooltip>
                 </div>
                 <div className="mt-4 flex flex-col gap-4">
                     <span className="font-medium text-sm text-(--muted)">
@@ -37,11 +44,12 @@ function Heading() {
                         pill at the top of the screen that holds media controls, a per-app
                         sound mixer, clipboard history, timers, a CPU and memory monitor, AI
                         usage tracking, a teleprompter and live notification previews.{" "}
-                        <a href="https://trydynamicisle.vercel.app/"
-                            target="_blank"
-                            data-tooltip="Dynamic Isle"
-                            className="text-(--fg)!">
-                            Check it Out!</a>
+                        <Tooltip content="Dynamic Isle" placement="bottom">
+                            <a href="https://trydynamicisle.vercel.app/"
+                                target="_blank"
+                                className="text-(--fg)!">
+                                Check it Out!</a>
+                        </Tooltip>
                     </span>
                 </div>
                 <div className="mt-8">
