@@ -2,6 +2,7 @@ import devPfp from "../assets/pfp.webp";
 import ThemeToggle from "./ThemeToggle";
 import InteractiveDesigns from "./InteractiveDesigns";
 import { Tooltip } from "cloudui-react";
+import { CloudBuddy } from 'cloudui-react'
 
 function Heading() {
     return (
@@ -37,7 +38,7 @@ function Heading() {
                         I'm <span className="text-(--fg)!">Thristan</span>, a freelance developer and 3rd-year Computer Science
                         student working toward becoming a software engineer. I build clean
                         full-stack platforms, connect frontier AI models to agentic tooling,
-                        and design normalized relational backends. <br />
+                        and design normalized relational backends.
                     </span>
                     <span className="font-medium text-sm text-(--muted)">
                         I built <span className="text-(--fg)!">Dynamic Isle</span>, a desktop island for Windows. It's a small
@@ -55,6 +56,9 @@ function Heading() {
                 <div className="mt-8">
                 </div>
                 <InteractiveDesigns />
+            </div>
+            <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-60 flex items-end justify-end p-6 pointer-coarse:hidden">
+                <CloudBuddy shape="blob" size="sm" />
             </div>
         </div>
     );
