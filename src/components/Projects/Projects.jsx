@@ -8,11 +8,24 @@ const SLIDE_INTERVAL_MS = 2000;
 
 // Moves the card's tooltip to the pointer (positioned by the --tip-x/--tip-y rule in index.css).
 // The Tooltip's wrapper span is the card's parent, so the offsets are relative to it.
+// The last pointer position over a card. While the rail glides under a still pointer
+// (wheel scrolling), placeTip() runs every frame so the tip stays on the cursor.
+let tip = null;
+
+function placeTip() {
+    if (!tip) return;
+    const { left, top } = tip.wrapper.getBoundingClientRect();
+    tip.wrapper.style.setProperty("--tip-x", `${tip.x - left}px`);
+    tip.wrapper.style.setProperty("--tip-y", `${tip.y - top}px`);
+}
+
 function followCursor(e) {
-    const wrapper = e.currentTarget.parentElement;
-    const { left, top } = wrapper.getBoundingClientRect();
-    wrapper.style.setProperty("--tip-x", `${e.clientX - left}px`);
-    wrapper.style.setProperty("--tip-y", `${e.clientY - top}px`);
+    tip = { wrapper: e.currentTarget.parentElement, x: e.clientX, y: e.clientY };
+    placeTip();
+}
+
+function leaveCard() {
+    tip = null;
 }
 
 function ProjectCard({ project, playing, active }) {
@@ -41,6 +54,7 @@ function ProjectCard({ project, playing, active }) {
                 tabIndex={active ? 0 : -1}
                 draggable={false}
                 onPointerMove={followCursor}
+                onPointerLeave={leaveCard}
             >
                 <div
                     className={`project-media relative overflow-hidden rounded-2xl ${images.length ? "" : "is-placeholder"}`}
@@ -157,6 +171,7 @@ function Projects() {
             if (Math.abs(target - current) < 0.1) current = target;
             // Whole pixels keep screenshot edges crisp (no blurry half-pixel seams).
             rail.style.transform = `translate3d(${-Math.round(startOffset + current)}px, 0, 0)`;
+            placeTip();
             // Only touch React state when the nearest card actually changes, not every frame.
             const index = nearestIndex(current, cardStops.current);
             if (index !== shownIndex) setActive((shownIndex = index));
