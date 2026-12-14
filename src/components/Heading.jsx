@@ -57,7 +57,7 @@ function Heading() {
                 </div>
                 <InteractiveDesigns />
             </div>
-            <div className="pointer-events-none fixed inset-0 z-60 flex items-end justify-end p-6">
+            <div className="pointer-events-none fixed inset-0 z-60 flex items-end justify-end p-4 sm:p-6">
                 <BuddyChat />
             </div>
         </div>
