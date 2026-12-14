@@ -2,7 +2,7 @@ import devPfp from "../assets/pfp.webp";
 import ThemeToggle from "./ThemeToggle";
 import InteractiveDesigns from "./InteractiveDesigns";
 import { Tooltip } from "cloudui-react";
-import { CloudBuddy } from 'cloudui-react'
+import BuddyChat from "./Buddy/BuddyChat";
 
 function Heading() {
     return (
@@ -57,8 +57,8 @@ function Heading() {
                 </div>
                 <InteractiveDesigns />
             </div>
-            <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-60 flex items-end justify-end p-6 pointer-coarse:hidden">
-                <CloudBuddy shape="blob" size="sm" />
+            <div className="pointer-events-none fixed inset-0 z-60 flex items-end justify-end p-6">
+                <BuddyChat />
             </div>
         </div>
     );
