@@ -1,9 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { CloudGlyph, cloudIcons, playSquish, Tooltip } from "cloudui-react";
-import tallyTicket from "../assets/projects/tally/tallysuggestion.mp4";
-import tallyLicense from "../assets/projects/tally/tally-license-ticket.mp4";
-import tallyTicketPoster from "../assets/projects/tally/tallysuggestion-poster.webp";
-import tallyLicensePoster from "../assets/projects/tally/tally-license-ticket-poster.webp";
 import cloudUiReceiptPrinter from "../assets/projects/cloud-ui/receipt-printer.mp4";
 import cloudUiReceiptPrinterPoster from "../assets/projects/cloud-ui/receipt-printer-poster.webp";
 
@@ -70,7 +66,6 @@ export default function InteractiveDesigns() {
             <h2 id="interactive-designs-title" className="text-sm font-bold">Interactive Designs</h2>
             <div className="flex w-full flex-col items-center gap-4 sm:w-auto sm:flex-row">
                 <DesignPreview title="CloudUI Receipt Printer" src={cloudUiReceiptPrinter} poster={cloudUiReceiptPrinterPoster} aspect={1} />
-                <DesignPreview title="Suggestion Ticket from Tally" src={tallyTicket} poster={tallyTicketPoster} aspect={1} />
             </div>
         </section>
     );
