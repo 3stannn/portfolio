@@ -34,6 +34,29 @@ const TYPE_MS = 28; // per character
 const REPLY_TYPE_MS = 14; // Gemini's reply is one longer text, so it types faster
 const HOLD_MS = 1500; // pause after a sentence finishes typing
 
+// The buddy itself, shrunk to icon size (its smallest preset is 64px wide)
+const thinkingBlob = (
+    <span aria-hidden="true" className="relative block size-6">
+        <span className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 scale-50 [&_.cloud-buddy-puff]:filter-none!">
+            <CloudBuddy shape="blob" size="sm" tricks={false} sound={false} />
+        </span>
+    </span>
+);
+
+// CloudUI always draws its dot loader on an "active" step, so while one runs it is passed as
+// "done" with the blob as its icon, keeping the shimmer and aria-current an active step has.
+function ThinkingStep({ label, status }) {
+    if (status !== "active") return <ChainOfThoughtStep label={label} status={status} />;
+    return (
+        <ChainOfThoughtStep
+            status="done"
+            icon={thinkingBlob}
+            label={<span className="cui-chain-shimmer">{label}</span>}
+            aria-current="step"
+        />
+    );
+}
+
 function Question({ children }) {
     return (
         <p className="max-w-[85%] self-end break-words rounded-2xl bg-(--line)/50 px-3 py-1.5">{children}</p>
@@ -252,7 +275,7 @@ function BuddyChat() {
                     onOpenChange={setCotOpen}
                 >
                     {steps.map((s) => (
-                        <ChainOfThoughtStep key={s.id} label={s.label} status={s.status} />
+                        <ThinkingStep key={s.id} {...s} />
                     ))}
                 </ChainOfThought>
                 {phase !== "thinking" && (

@@ -556,6 +556,15 @@ html.has-custom-cursor * {
   line-height: 16px;
 }
 
+/* a step's text is as tall as its icon, so the two line up; the smaller gap keeps the row height */
+.buddy-bubble li[data-status] .text-\[14px\] {
+  line-height: 24px;
+}
+
+.buddy-bubble li[data-status]:not(:last-child) .pb-4 {
+  padding-bottom: 0.5rem;
+}
+
 .buddy-bubble .gap-4 {
   gap: 0.5rem;
 }
