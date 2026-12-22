@@ -1,0 +1,25 @@
+{
+  "name": "Thristan Dave Bumagat",
+  "pronouns": "he/him",
+  "about": "Freelance developer and 3rd-year Computer Science student working toward becoming a software engineer. Builds clean full-stack platforms, connects frontier AI models to agentic tooling, and designs normalized relational backends.",
+  "location": "Tarlac City, Philippines",
+  "availability": "replies within an hour",
+  "rates": "",
+  "skills": ["React", "TypeScript", "Tailwind CSS", "Electron", "SQLite", ".NET"],
+  "currentlyLearning": [],
+  "languages": [],
+  "education": {
+    "school": "Tarlac State University",
+    "degree": "Bachelor of Science in Computer Science",
+    "period": "2024 - now"
+  },
+  "achievements": [],
+  "certifications": [],
+  "goals": "",
+  "hobbies": [],
+  "funFacts": [],
+  "faq": [
+    { "question": "", "answer": "" }
+  ],
+  "other": []
+}

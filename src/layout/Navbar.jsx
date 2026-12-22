@@ -62,9 +62,7 @@ function Navbar() {
                         setIsMenuOpen((open) => !open);
                     }}
                 >
-                    {isMenuOpen ? "Close" : (
-                        <CloudGlyph icon={cloudIcons.menu} size={16} />
-                    )}
+                    <CloudGlyph icon={cloudIcons.menu} on={isMenuOpen} size={16} />
                 </button>
                 <div id="home-nav-links" className="home-nav-links flex flex-row gap-8">
                     {links.map((link) => (

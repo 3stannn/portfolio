@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChainOfThought, ChainOfThoughtStep, CloudBuddy, playPop } from "cloudui-react";
+import BuddyText from "./BuddyText";
+import { askGemini } from "./askGemini";
 import { buildAnswer, lookupNetwork, readDevice } from "./browserInfo";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -29,10 +31,18 @@ function useIsMobile() {
 }
 
 const TYPE_MS = 28; // per character
+const REPLY_TYPE_MS = 14; // Gemini's reply is one longer text, so it types faster
 const HOLD_MS = 1500; // pause after a sentence finishes typing
 
+function Question({ children }) {
+    return (
+        <p className="max-w-[85%] self-end break-words rounded-2xl bg-(--line)/50 px-3 py-1.5">{children}</p>
+    );
+}
+
 // The buddy asks for a question, thinks out loud in a thought bubble (CloudUI ChainOfThought),
-// then answers with what the browser leaks on its own — and never the question itself.
+// then answers with Gemini: a short text reply with links, and the chat goes on from there. When Gemini can't answer (its quota is
+// used up, say), it falls back to what the browser leaks on its own — and never the question itself.
 function BuddyChat() {
     const [open, setOpen] = useState(false);
     const [phase, setPhase] = useState("idle"); // idle | thinking | answering | done
@@ -41,9 +51,13 @@ function BuddyChat() {
     const [steps, setSteps] = useState([]);
     const [cotOpen, setCotOpen] = useState(true);
     const [typed, setTyped] = useState("");
+    const [past, setPast] = useState([]); // earlier { question, reply } turns
+    const [live, setLive] = useState(false); // Gemini is answering, so the chat can go on
     const runRef = useRef(0);
     const inputRef = useRef(null);
     const rootRef = useRef(null);
+    const scrollRef = useRef(null);
+    const stickRef = useRef(true); // follow new text unless the visitor scrolled up
     const isMobile = useIsMobile();
 
     const reset = useCallback(() => {
@@ -54,6 +68,9 @@ function BuddyChat() {
         setSteps([]);
         setCotOpen(true);
         setTyped("");
+        setPast([]);
+        setLive(false);
+        stickRef.current = true;
     }, []);
 
     const close = useCallback(() => {
@@ -79,7 +96,8 @@ function BuddyChat() {
         const onKey = (e) => e.key === "Escape" && close();
         const onDown = (e) => {
             if (isMobile) return; // the full-screen layout closes from its own button
-            if (rootRef.current && !rootRef.current.contains(e.target)) close();
+            // composedPath still includes the root when the clicked button has already unmounted
+            if (rootRef.current && !e.composedPath().includes(rootRef.current)) close();
         };
         window.addEventListener("keydown", onKey);
         window.addEventListener("click", onDown);
@@ -88,6 +106,11 @@ function BuddyChat() {
             window.removeEventListener("click", onDown);
         };
     }, [open, close, isMobile]);
+
+    useEffect(() => {
+        const el = scrollRef.current;
+        if (el && stickRef.current) el.scrollTop = el.scrollHeight;
+    }, [typed, steps, phase, past]);
 
     // keep the page from scrolling under the full-screen layout
     useEffect(() => {
@@ -112,16 +135,41 @@ function BuddyChat() {
         const run = ++runRef.current;
         const alive = () => runRef.current === run;
 
+        const history = live ? [...past, { question: asked, reply: typed }] : [];
+        setPast(history);
+        setQuestion("");
+        setTyped("");
+        stickRef.current = true;
+
         setAsked(text);
         setPhase("thinking");
         setCotOpen(true);
         setSteps([]);
 
+        setStep("question", { status: "active" });
+        const answer = await askGemini(text, history);
+        if (!alive()) return;
+        setStep("question", { status: "done" });
+
+        if (answer) {
+            setLive(true);
+            setCotOpen(false);
+            setPhase("answering");
+            for (let c = 1; c <= answer.reply.length; c++) {
+                setTyped(answer.reply.slice(0, c));
+                await sleep(REPLY_TYPE_MS);
+                if (!alive()) return;
+            }
+            setPhase("done");
+            return;
+        }
+
+        setLive(false); // the scripted answer ends the conversation
         const networkPromise = lookupNetwork();
         const dev = readDevice();
 
         // thinking only shows what it is doing; what it found waits for the answer
-        const order = STEPS.map((st) => st.id);
+        const order = STEPS.map((st) => st.id).filter((id) => id !== "question");
         let net = null;
         for (const id of order) {
             setStep(id, { status: "active" });
@@ -160,9 +208,87 @@ function BuddyChat() {
     const onSubmit = (e) => {
         e.preventDefault();
         const text = question.trim();
-        if (!text) return;
+        if (!text || phase === "thinking" || phase === "answering") return;
         run(text);
     };
+
+    const onScroll = (e) => {
+        const el = e.currentTarget;
+        stickRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
+    };
+
+    const idle = phase === "idle";
+    const busy = phase === "thinking" || phase === "answering";
+
+    const input = (props) => (
+        <textarea
+            ref={inputRef}
+            value={question}
+            onChange={(e) => setQuestion(e.target.value)}
+            onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) onSubmit(e);
+            }}
+            enterKeyHint="send"
+            maxLength={200}
+            {...props}
+        />
+    );
+
+    const conversation = (
+        <div className="flex flex-col gap-5">
+            {past.map((turn, i) => (
+                <div key={i} className="flex flex-col gap-3">
+                    <Question>{turn.question}</Question>
+                    <p className="break-words leading-relaxed"><BuddyText>{turn.reply}</BuddyText></p>
+                </div>
+            ))}
+            <div className="flex flex-col gap-3">
+                <Question>{asked}</Question>
+                <ChainOfThought
+                    key={past.length}
+                    thinking={phase === "thinking"}
+                    pattern="spiral"
+                    open={cotOpen}
+                    onOpenChange={setCotOpen}
+                >
+                    {steps.map((s) => (
+                        <ChainOfThoughtStep key={s.id} label={s.label} status={s.status} />
+                    ))}
+                </ChainOfThought>
+                {phase !== "thinking" && (
+                    <>
+                        <p aria-live="polite" className={`break-words leading-relaxed ${live ? "" : "min-h-[3.25em]"}`}>
+                            {live ? <BuddyText>{typed}</BuddyText> : typed}
+                            {phase === "answering" && <span className="buddy-caret" aria-hidden="true" />}
+                        </p>
+                        {phase === "done" && !live && (
+                            <button type="button" onClick={reset} className="cursor-pointer self-start text-xs font-medium text-(--muted) transition-colors hover:text-(--fg)">
+                                Start over
+                            </button>
+                        )}
+                    </>
+                )}
+            </div>
+        </div>
+    );
+
+    const followUp = live && (
+        <form onSubmit={onSubmit} className="flex items-center gap-3 pt-1">
+            {input({
+                "aria-label": "Your message",
+                placeholder: "Ask anything",
+                rows: 1,
+                className: "min-w-0 flex-1 resize-none bg-transparent text-base sm:text-xs text-(--fg) outline-none [scrollbar-width:none] placeholder:text-(--muted)",
+            })}
+            <button
+                type="submit"
+                disabled={busy || !question.trim()}
+                className="h-6 pointer-coarse:h-8 pointer-coarse:px-4 shrink-0 cursor-pointer rounded-full bg-(--fg) px-2.5 text-xs font-medium text-(--bg) transition-opacity disabled:cursor-default disabled:opacity-30"
+            >
+                Ask
+            </button>
+        </form>
+    );
 
     return (
         <div ref={rootRef} className="pointer-events-auto relative flex flex-col items-end">
@@ -185,25 +311,18 @@ function BuddyChat() {
                             </svg>
                         </button>
                     </div>
-                    <div className="flex flex-1 flex-col justify-center overflow-y-auto px-8 pb-24">
-                        {phase === "idle" ? (
-                            <form onSubmit={onSubmit} className="flex flex-col">
+                    <div ref={scrollRef} onScroll={onScroll} className="flex min-h-0 flex-1 flex-col overflow-y-auto px-8 pb-6 text-sm">
+                        {/* my-auto centers it, yet long chats still scroll from their top */}
+                        {idle ? (
+                            <form onSubmit={onSubmit} className="my-auto flex flex-col">
                                 <label htmlFor="buddy-question-mobile" className="text-xl font-medium leading-tight">
                                     ask or tell me anything
                                 </label>
-                                <textarea
-                                    id="buddy-question-mobile"
-                                    ref={inputRef}
-                                    value={question}
-                                    onChange={(e) => setQuestion(e.target.value)}
-                                    onKeyDown={(e) => {
-                                        if (e.key === "Enter" && !e.shiftKey) onSubmit(e);
-                                    }}
-                                    enterKeyHint="send"
-                                    maxLength={200}
-                                    rows={3}
-                                    className="mt-3 w-full resize-none bg-transparent text-base text-(--fg) caret-(--fg) outline-none"
-                                />
+                                {input({
+                                    id: "buddy-question-mobile",
+                                    rows: 3,
+                                    className: "mt-3 w-full resize-none bg-transparent text-base text-(--fg) caret-(--fg) outline-none",
+                                })}
                                 <button
                                     type="submit"
                                     disabled={!question.trim()}
@@ -213,25 +332,10 @@ function BuddyChat() {
                                 </button>
                             </form>
                         ) : (
-                            <div className="flex flex-col">
-                                <span className="line-clamp-2 break-words text-xs text-(--muted)">{asked}</span>
-                                {phase === "thinking" ? (
-                                    <div className="mt-4">
-                                        <ChainOfThought thinking pattern="spiral" open>
-                                            {steps.map((s) => (
-                                                <ChainOfThoughtStep key={s.id} label={s.label} status={s.status} />
-                                            ))}
-                                        </ChainOfThought>
-                                    </div>
-                                ) : (
-                                    <p aria-live="polite" className="mt-4 min-h-[4em] break-words text-lg font-medium leading-snug">
-                                        {typed}
-                                        {phase === "answering" && <span className="buddy-caret" aria-hidden="true" />}
-                                    </p>
-                                )}
-                            </div>
+                            <div className="my-auto">{conversation}</div>
                         )}
                     </div>
+                    {followUp && <div className="px-8 pb-6">{followUp}</div>}
                 </div>,
                 document.body,
             )}
@@ -240,17 +344,15 @@ function BuddyChat() {
                     <div
                         role="dialog"
                         aria-label="Ask the buddy"
-                        className="buddy-bubble max-h-[calc(100dvh-10rem)] w-[min(400px,calc(100vw-2rem))] overflow-y-auto rounded-2xl bg-(--bg) p-4 [scrollbar-width:none] text-(--fg)"
+                        className="buddy-bubble flex max-h-[calc(100dvh-10rem)] w-[min(400px,calc(100vw-2rem))] flex-col gap-3 rounded-2xl bg-(--bg) p-4 text-(--fg)"
                     >
                         <div className="flex items-center justify-between">
-                            <span className="text-xs font-medium">
-                                {phase === "idle" ? "Ask or tell me anything" : phase === "thinking" ? "Buddy is thinking" : "Buddy says"}
-                            </span>
+                            {idle && <span className="text-xs font-medium">Ask or tell me anything</span>}
                             <button
                                 type="button"
                                 onClick={close}
                                 aria-label="Close"
-                                className="-mr-1 flex size-6 pointer-coarse:size-8 cursor-pointer items-center justify-center rounded-full text-(--muted) transition-colors hover:bg-(--line) hover:text-(--fg)"
+                                className="-mr-1 ml-auto flex size-6 pointer-coarse:size-8 cursor-pointer items-center justify-center rounded-full text-(--muted) transition-colors hover:bg-(--line) hover:text-(--fg)"
                             >
                                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
                                     <path d="M6 6l12 12M18 6L6 18" />
@@ -258,59 +360,29 @@ function BuddyChat() {
                             </button>
                         </div>
 
-                        {phase === "idle" ? (
-                            <form onSubmit={onSubmit} className="mt-3 flex flex-col">
-                                <textarea
-                                    id="buddy-question"
-                                    aria-label="Your question"
-                                    ref={inputRef}
-                                    value={question}
-                                    onChange={(e) => setQuestion(e.target.value)}
-                                    onKeyDown={(e) => {
-                                        if (e.key === "Enter" && !e.shiftKey) onSubmit(e);
-                                    }}
-                                    placeholder="What's on your mind?"
-                                    maxLength={200}
-                                    rows={2}
-                                    className="mt-1 w-full resize-none bg-transparent text-base sm:text-xs text-(--fg) outline-none placeholder:text-(--muted)"
-                                />
-                                <div className="mt-2 flex items-center justify-between">
-                                    <span className="text-xs text-(--muted) pointer-coarse:invisible">Enter to send</span>
-                                    <button
-                                        type="submit"
-                                        disabled={!question.trim()}
-                                        className="h-6 pointer-coarse:h-8 pointer-coarse:px-4 cursor-pointer rounded-full bg-(--fg) px-2.5 text-xs font-medium text-(--bg) transition-opacity disabled:cursor-default disabled:opacity-30"
-                                    >
-                                        Ask
-                                    </button>
-                                </div>
+                        {idle ? (
+                            <form onSubmit={onSubmit} className="flex flex-col">
+                                {input({
+                                    id: "buddy-question",
+                                    "aria-label": "Your question",
+                                    placeholder: "What's on your mind?",
+                                    rows: 2,
+                                    className: "mt-1 w-full resize-none bg-transparent text-base sm:text-xs text-(--fg) outline-none placeholder:text-(--muted)",
+                                })}
+                                <button
+                                    type="submit"
+                                    disabled={!question.trim()}
+                                    className="mt-2 h-6 pointer-coarse:h-8 pointer-coarse:px-4 cursor-pointer self-end rounded-full bg-(--fg) px-2.5 text-xs font-medium text-(--bg) transition-opacity disabled:cursor-default disabled:opacity-30"
+                                >
+                                    Ask
+                                </button>
                             </form>
                         ) : (
-                            <div className="mt-3 flex flex-col gap-3">
-                                <div className="flex flex-col">
-                                    <span className="text-xs text-(--muted)">Your question</span>
-                                    <span className="mt-1 line-clamp-2 break-words text-xs">{asked}</span>
-                                </div>
-                                <ChainOfThought
-                                    thinking={phase === "thinking"}
-                                    pattern="spiral"
-                                    open={cotOpen}
-                                    onOpenChange={setCotOpen}
-                                >
-                                    {steps.map((s) => (
-                                        <ChainOfThoughtStep key={s.id} label={s.label} status={s.status} />
-                                    ))}
-                                </ChainOfThought>
-                                {phase !== "thinking" && (
-                                    <div aria-live="polite" className="flex flex-col gap-3">
-                                        <p className="min-h-[3.25em] break-words text-xs leading-relaxed">
-                                            {typed}
-                                            {phase === "answering" && <span className="buddy-caret" aria-hidden="true" />}
-                                        </p>
-                                    </div>
-                                )}
+                            <div ref={scrollRef} onScroll={onScroll} className="min-h-0 overflow-y-auto text-xs [scrollbar-width:none]">
+                                {conversation}
                             </div>
                         )}
+                        {followUp}
                     </div>
                     {/* the trail of little bubbles that makes it a thought */}
                     <span aria-hidden="true" className="buddy-dot buddy-dot-1 mr-6 mt-2 size-3.5 rounded-full bg-(--bg)" />

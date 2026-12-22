@@ -1,5 +1,5 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 import projects, { projectPath } from './src/components/Projects/projectsData.js'
 
@@ -80,7 +80,44 @@ const projectPages = {
   },
 }
 
+// Vercel runs api/buddy.js in production; this serves the same handler from `npm run dev`.
+// Put GEMINI_API_KEY in .env.local (git-ignored). It is read here only, never bundled.
+const devApi = {
+  name: 'dev-api',
+  apply: 'serve',
+  configureServer(server) {
+    const env = loadEnv(server.config.mode, server.config.root, 'GEMINI_')
+    for (const [key, value] of Object.entries(env)) process.env[key] ??= value
+
+    server.middlewares.use('/api/buddy', async (req, res) => {
+      try {
+        const { POST } = await server.ssrLoadModule('/api/buddy.js')
+        if (req.method !== 'POST') {
+          res.statusCode = 405
+          return res.end()
+        }
+        const chunks = []
+        for await (const chunk of req) chunks.push(chunk)
+        const response = await POST(
+          new Request(`http://${req.headers.host}/api/buddy`, {
+            method: 'POST',
+            headers: req.headers,
+            body: Buffer.concat(chunks),
+          }),
+        )
+        res.statusCode = response.status
+        response.headers.forEach((value, key) => res.setHeader(key, value))
+        res.end(await response.text())
+      } catch (error) {
+        server.config.logger.error(`[api/buddy] ${error.message}`)
+        res.statusCode = 500
+        res.end()
+      }
+    })
+  },
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), projectPages],
+  plugins: [react(), tailwindcss(), projectPages, devApi],
 })
