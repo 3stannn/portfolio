@@ -6,7 +6,7 @@ function Contact() {
     return (
         <div id="contact" className="mt-12 mb-12">
             <div className="max-w-2xl mx-auto px-8">
-                <span className="font-bold text-sm">Contact</span>
+                <h2><span className="font-bold text-sm">Contact</span></h2>
                 <div className="px-2 py-2 mt-4">
                     <div className="flex flex-row py-2 justify-between items-center">
                         <span className="text-sm font-semibold text-(--muted)">Email</span>

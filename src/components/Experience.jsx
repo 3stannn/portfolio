@@ -4,7 +4,7 @@ function Experience() {
     return(
         <div className="mt-24">
             <div className="max-w-2xl mx-auto px-8">
-                <span className="font-bold text-sm">Experience</span>
+                <h2><span className="font-bold text-sm">Experience</span></h2>
                 <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-6 px-2 sm:grid-cols-[1fr_2fr_auto] sm:gap-x-8 sm:gap-y-0">
                     {experiences.map((exp) => (
                         <div

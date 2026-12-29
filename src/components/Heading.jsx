@@ -8,12 +8,13 @@ function Heading() {
     return (
         <div id="about" className="mt-24">
             <div className="max-w-2xl mx-auto px-8">
+                <h1 className="sr-only">Thristan Dave Bumagat, Full-stack Developer</h1>
                 <div className="flex flex-row items-center justify-between">
                     <div className="flex flex-row items-center gap-4">
                         <img
                             className="w-20 rounded-full"
                             src={devPfp}
-                            alt="Developer Profile"
+                            alt="Thristan Dave Bumagat"
                             width={80}
                             height={80}
                         />

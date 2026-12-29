@@ -40,13 +40,13 @@ function App() {
   useScrollToHashOnLoad()
 
   return (
-    <>
+    <main>
     <Heading/>
     <Projects/>
     <Experience/>
     <Education/>
     <Contact/>
-    </>
+    </main>
   )
 }
 

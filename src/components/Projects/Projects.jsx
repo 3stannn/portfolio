@@ -252,7 +252,7 @@ function Projects() {
             <div ref={stickyRef} className="sticky" style={{ top: layout.top }}>
                 <div className="max-w-2xl mx-auto w-full px-8">
                     <div className="flex flex-row items-center justify-between">
-                        <span className="font-bold text-sm">Selected Projects</span>
+                        <h2 className="font-bold text-sm">Selected Projects</h2>
                         <div className="flex flex-row items-center gap-2">
                             <button
                                 type="button"

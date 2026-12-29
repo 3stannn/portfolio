@@ -2,7 +2,7 @@ function Edcation() {
     return(
         <div className="mt-12">
             <div className="max-w-2xl mx-auto px-8">
-                <span className="font-bold text-sm">Education</span>
+                <h2><span className="font-bold text-sm">Education</span></h2>
                 <div className="mt-4">
                     <div className="px-2 py-2 flex flex-row justify-between items-start gap-4 sm:items-center sm:gap-6">
                         <div className="flex min-w-0 flex-col">

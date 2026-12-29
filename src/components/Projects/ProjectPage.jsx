@@ -44,9 +44,9 @@ export default function ProjectPage({ project, nextProject }) {
                     <p className="mt-2 text-sm font-semibold text-(--project-subtle)">
                         {[project.role, project.period].filter(Boolean).join(" · ")}
                     </p>
-                    <p className="mt-2 text-sm leading-tight font-bold tracking-tight max-sm:text-balance sm:text-sm">
+                    <h1 className="mt-2 text-sm leading-tight font-bold tracking-tight max-sm:text-balance sm:text-sm">
                         {project.title}
-                    </p>
+                    </h1>
                     <p className="mt-4 leading-relaxed font-medium text-sm text-(--project-muted)">{project.summary}</p>
                     <p className="mt-4 text-sm font-semibold text-(--project-subtle)">{project.tags.join(" · ")}</p>
                 </header>
