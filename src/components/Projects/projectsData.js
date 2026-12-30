@@ -15,6 +15,7 @@ const tallyWeb2 = new URL(
     import.meta.url,
 ).href;
 const tallyWeb3 = new URL(
+
     "../../assets/projects/tally/tally3.webp",
     import.meta.url,
 ).href;
@@ -30,10 +31,6 @@ const cloudUiWeb3 = new URL(
     "../../assets/projects/cloud-ui/cloud-ui-web3.png",
     import.meta.url,
 ).href;
-const cloudUiWeb4 = new URL(
-    "../../assets/projects/cloud-ui/cloud-ui-web4.png",
-    import.meta.url,
-).href;
 // PNG covers are only used as link-preview images (some unfurlers don't accept WebP); the page never loads them.
 const dynamicIsleShare = new URL(
     "../../assets/projects/dynamic-isle/dynamic-isle-web.png",
@@ -47,7 +44,6 @@ const cloudUiShare = new URL(
     "../../assets/projects/cloud-ui/cloud-ui-web.png",
     import.meta.url,
 ).href;
-// const kipWeb = new URL("../../assets/projects/kip/kip-web.png", import.meta.url).href;
 
 // `image`: import a screenshot from src/assets (default import, no braces) or use a URL.
 //   The cover keeps its aspect ratio within the available card width and height.
@@ -65,11 +61,11 @@ const projects = [
         summary:
             "An open-source library of monochrome React components with built-in UI sounds. Each sound is synthesized live with the Web Audio API and plays from where you click on the screen.",
         contributions: [
-            "Designed and built 53 React components with Tailwind CSS v4, including everyday inputs and playful pieces like a cassette player, a flip clock and a receipt printer.",
+            "Designed and built 56 React components with Tailwind CSS v4, including everyday inputs and playful pieces like a cassette player, a flip clock and a receipt printer.",
             "Wrote a sound engine with 16 synthesized sounds and no audio files. It places each sound using timing, treble and volume differences between the left and right ears, so it seems to come from the pointer or the focused element.",
             "Published it to npm as cloudui-react under the MIT license, with cui-prefixed styles that leave the host app's fonts and colors alone, plus a documentation site on Vercel.",
         ],
-        image: [cloudUiWeb, cloudUiWeb2, cloudUiWeb3, cloudUiWeb4],
+        image: [cloudUiWeb, cloudUiWeb2, cloudUiWeb3],
         shareImage: cloudUiShare,
         coverSize: { width: 1920, height: 1080 },
         background: "#F6F6F6",
@@ -113,23 +109,6 @@ const projects = [
         coverSize: { width: 1920, height: 1080 },
         background: "#F6F6F6",
     },
-    // {
-    //     slug: "kip",
-    //     title: "Kip - Agent Orchestration",
-    //     role: "Developer",
-    //     tags: ["Orchestrator", "Developer Tool"],
-    //     site: "https://usekip.vercel.app/",
-    //     summary:
-    //         "A coding workflow for Codex, Claude Code, and Antigravity that adapts to the size of the task.",
-    //     contributions: [
-    //         "Built a workflow that handles small changes in the current chat and can bring in workers and an independent reviewer for larger tasks.",
-    //         "Added an installer for supported hosts. Kip runs inside the coding chat using the host's models, tools, and permissions.",
-    //         "Built a command playground to help developers find a workflow and draft a prompt for their task.",
-    //     ],
-    //     image: [kipWeb],
-    //     coverSize: { width: 1920, height: 1080 },
-    //     background: "#F6F6F6",
-    // },
 ];
 
 export function projectPath(slug) {
