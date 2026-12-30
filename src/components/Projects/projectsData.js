@@ -1,49 +1,23 @@
-const dynamicIsleWeb = new URL(
-    "../../assets/projects/dynamic-isle/dynamic-isle-web.webp",
-    import.meta.url,
-).href;
-const dynamicIsle2 = new URL(
-    "../../assets/projects/dynamic-isle/dynamic-isle2.webp",
-    import.meta.url,
-).href;
-const tallyWeb = new URL(
-    "../../assets/projects/tally/tally-web.webp",
-    import.meta.url,
-).href;
-const tallyWeb2 = new URL(
-    "../../assets/projects/tally/tally2.webp",
-    import.meta.url,
-).href;
-const tallyWeb3 = new URL(
+const genesisWeb = new URL("../../assets/projects/aws-lc-genesis/genesis-web.png", import.meta.url).href;
+const genesisWeb2 = new URL("../../assets/projects/aws-lc-genesis/genesis-web2.png", import.meta.url).href;
+const genesisWeb3 = new URL("../../assets/projects/aws-lc-genesis/genesis-web3.png", import.meta.url).href;
 
-    "../../assets/projects/tally/tally3.webp",
-    import.meta.url,
-).href;
-const cloudUiWeb = new URL(
-    "../../assets/projects/cloud-ui/cloud-ui-web.png",
-    import.meta.url,
-).href;
-const cloudUiWeb2 = new URL(
-    "../../assets/projects/cloud-ui/cloud-ui-web2.png",
-    import.meta.url,
-).href;
-const cloudUiWeb3 = new URL(
-    "../../assets/projects/cloud-ui/cloud-ui-web3.png",
-    import.meta.url,
-).href;
+const cloudUiWeb = new URL("../../assets/projects/cloud-ui/cloud-ui-web.png", import.meta.url).href;
+const cloudUiWeb2 = new URL("../../assets/projects/cloud-ui/cloud-ui-web2.png", import.meta.url).href;
+const cloudUiWeb3 = new URL("../../assets/projects/cloud-ui/cloud-ui-web3.png", import.meta.url).href;
+
+const dynamicIsleWeb = new URL("../../assets/projects/dynamic-isle/dynamic-isle-web.webp", import.meta.url).href;
+const dynamicIsle2 = new URL("../../assets/projects/dynamic-isle/dynamic-isle2.webp", import.meta.url).href;
+
+const tallyWeb = new URL("../../assets/projects/tally/tally-web.webp", import.meta.url).href;
+const tallyWeb2 = new URL("../../assets/projects/tally/tally2.webp", import.meta.url).href;
+const tallyWeb3 = new URL("../../assets/projects/tally/tally3.webp", import.meta.url).href;
+
 // PNG covers are only used as link-preview images (some unfurlers don't accept WebP); the page never loads them.
-const dynamicIsleShare = new URL(
-    "../../assets/projects/dynamic-isle/dynamic-isle-web.png",
-    import.meta.url,
-).href;
-const tallyShare = new URL(
-    "../../assets/projects/tally/tally-web.png",
-    import.meta.url,
-).href;
-const cloudUiShare = new URL(
-    "../../assets/projects/cloud-ui/cloud-ui-web.png",
-    import.meta.url,
-).href;
+const genesisShare = new URL("../../assets/projects/aws-lc-genesis/genesis-web.png", import.meta.url).href;
+const cloudUiShare = new URL("../../assets/projects/cloud-ui/cloud-ui-web.png", import.meta.url).href;
+const dynamicIsleShare = new URL("../../assets/projects/dynamic-isle/dynamic-isle-web.png", import.meta.url).href;
+const tallyShare = new URL("../../assets/projects/tally/tally-web.png", import.meta.url).href;
 
 // `image`: import a screenshot from src/assets (default import, no braces) or use a URL.
 //   The cover keeps its aspect ratio within the available card width and height.
@@ -51,6 +25,25 @@ const cloudUiShare = new URL(
 // `background`: a CSS color/gradient, used as the card when there's no image.
 
 const projects = [
+    {
+        slug: "aws-genesis",
+        title: "AWSLC Genesis",
+        role: "Full-stack Developer",
+        period: "December 2026",
+        tags: ["Student Club Website", "Community"],
+        site: "https://aws-genesis.dev/",
+        summary:
+            "The official website for AWS Learning Club Genesis, bringing together club updates, upcoming events, and cloud learning resources in one place.",
+        contributions: [
+            "Served as the project's top contributor, driving core development across both the frontend and backend.",
+            "Built the interactive frontend and custom animations to keep the site responsive and engaging across devices.",
+            "Developed the backend features and API integrations powering the club's dynamic content and workflows.",
+        ],
+        image: [genesisWeb, genesisWeb2, genesisWeb3],
+        shareImage: genesisShare,
+        coverSize: { width: 1920, height: 1080 },
+        background: "#F6F6F6",
+    },
     {
         slug: "cloud-ui",
         title: "CloudUI",
