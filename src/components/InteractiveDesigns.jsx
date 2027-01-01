@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { CloudGlyph, cloudIcons, playSquish, Tooltip } from "cloudui-react";
-import cloudUiReceiptPrinter from "../assets/projects/cloud-ui/receipt-printer.mp4";
-import cloudUiReceiptPrinterPoster from "../assets/projects/cloud-ui/receipt-printer-poster.webp";
+
+import tallySuggestionTicket from "../assets/projects/tally/tallysuggestion.mp4";
+import tallySuggestionTicketPoster from "../assets/projects/tally/tallysuggestion-poster.webp";
 
 function DesignPreview({ title, src, poster, aspect }) {
     const videoRef = useRef(null);
@@ -65,7 +66,7 @@ export default function InteractiveDesigns() {
         <section aria-labelledby="interactive-designs-title" className="mt-24 flex flex-col items-center">
             <h2 id="interactive-designs-title" className="text-sm font-bold">Interactive Designs</h2>
             <div className="flex w-full flex-col items-center gap-4 sm:w-auto sm:flex-row">
-                <DesignPreview title="CloudUI Receipt Printer" src={cloudUiReceiptPrinter} poster={cloudUiReceiptPrinterPoster} aspect={1} />
+                <DesignPreview title="CloudUI Receipt Printer" src={tallySuggestionTicket} poster={tallySuggestionTicketPoster} aspect={1} />
             </div>
         </section>
     );
