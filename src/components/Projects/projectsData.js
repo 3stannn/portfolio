@@ -1,6 +1,5 @@
 const genesisWeb = new URL("../../assets/projects/aws-lc-genesis/genesis-web.png", import.meta.url).href;
 const genesisWeb2 = new URL("../../assets/projects/aws-lc-genesis/genesis-web2.png", import.meta.url).href;
-const genesisWeb3 = new URL("../../assets/projects/aws-lc-genesis/genesis-web3.png", import.meta.url).href;
 
 const cloudUiWeb = new URL("../../assets/projects/cloud-ui/cloud-ui-web.png", import.meta.url).href;
 const cloudUiWeb2 = new URL("../../assets/projects/cloud-ui/cloud-ui-web2.png", import.meta.url).href;
@@ -39,7 +38,7 @@ const projects = [
             "Built the interactive frontend and custom animations to keep the site responsive and engaging across devices.",
             "Developed the backend features and API integrations powering the club's dynamic content and workflows.",
         ],
-        image: [genesisWeb, genesisWeb2, genesisWeb3],
+        image: [genesisWeb, genesisWeb2],
         shareImage: genesisShare,
         coverSize: { width: 1920, height: 1080 },
         background: "#F6F6F6",
