@@ -94,7 +94,6 @@ const projects = [
             "Designed and built a local-only Windows CRM from scratch with Electron, React and TypeScript.",
             "Modeled the data in SQLite with Drizzle ORM, with versioned migrations applied at startup.",
             "Integrated the GitHub API to track repositories, commits and pull requests, and stored tokens securely.",
-            "Tally is a desktop CRM for freelance developers. It keeps leads, clients, projects, payments and deadlines in one place, alongside your GitHub repositories, commits and pull requests. All data is stored on your own machine in SQLite, so it works offline and needs no account. I designed and built the whole app myself with Electron, React and TypeScript. That includes the kanban board, the lead pipeline, reminders, licensing, auto-updates and the Windows installer.",
         ],
         image: [tallyWeb, tallyWeb2, tallyWeb3],
         shareImage: tallyShare,
