@@ -298,33 +298,9 @@ html {
   text-decoration: none;
 }
 
-/* animated underline: a 1px line drawn as a background that grows from the left on hover
-   and retracts to the right on leave (works across wrapped lines too).
-   .button, .brand and .no-underline links get none. */
 a {
   color: var(--muted);
   text-decoration: none;
-}
-
-a:not(.button, .brand, .no-underline) {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-repeat: no-repeat;
-  background-position: 100% 100%;
-  background-size: 0% 1px;
-  padding-bottom: 2px;
-  transition: background-size 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-a:not(.button, .brand, .no-underline):hover,
-a:not(.button, .brand, .no-underline):focus-visible {
-  background-position: 0% 100%;
-  background-size: 100% 1px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  a:not(.button, .brand, .no-underline) {
-    transition: none;
-  }
 }
 
 /* Projects horizontal scroller */
